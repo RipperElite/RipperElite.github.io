@@ -1,21 +1,19 @@
 # Personal research portfolio
 
-Academic portfolio of Sidharth Sreekumaran Nair. Lightweight static HTML, CSS, SVG and JavaScript. No build dependencies.
+Static HTML, CSS, Canvas, SVG and JavaScript; no server or framework required. Hosted on GitHub Pages.
 
 ## Preview
 
-Run `python -m http.server 8000` from the repository root and visit http://localhost:8000.
+Run `python scripts/social.py` to generate the social image, then `python -m http.server 8000` from the repository root. Open http://localhost:8000.
 
-## Deployment
+## Pages
 
-GitHub Pages uses the included GitHub Actions workflow. Under Settings → Pages choose GitHub Actions. The workflow validates JavaScript syntax and local HTML links before uploading the static site.
+- index.html — profile, research, projects, recent updates and lab links
+- research.html — methodology, interactive reported metrics and limitations
+- lab.html — four synthetic educational demos
+- reading.html — curated references and future reading notes (not claimed as completed reading)
+- cv.html / assets/cv.pdf — public CV with no private phone number
+- notes.html — introductory research notes
+- terminal.html — optional local navigation interface, no shell execution
 
-## Content
-
-- index.html: compact personal profile, selected research, projects and contact.
-- research.html: methods, results and limitations.
-- notes.html: introductory draft research notes.
-- cv.html: public, print-friendly CV without private contact details.
-- assets/network.js: conceptual signal animation with pause, replay and reduced-motion support.
-
-No unpublished research data should be committed.
+GitHub metadata is loaded on explicit request from the public GitHub API and may be rate-limited. The home network is a conceptual graph, not a trained neural model. Deployment generates a PNG sharing preview and validates JavaScript syntax and local links before upload.
