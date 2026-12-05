@@ -19,10 +19,41 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Validate JavaScript and local references
+        run: |
+          node --check assets/theme.js
+          node --check assets/network.js
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.ids=set(); self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  d=dict(attrs)
+                  if 'id' in d: self.ids.add(d['id'])
+                  for key in ('href','src'):
+                      if key in d: self.links.append(d[key])
+          pages={}
+          for f in Path('.').glob('*.html'):
+              p=Page(); p.feed(f.read_text()); pages[f.name]=p
+          for name,p in pages.items():
+              for link in p.links:
+                  u=urlsplit(link)
+                  if u.scheme or u.netloc: continue
+                  target=u.path or name
+                  if target in ('.','./','/'): target='index.html'
+                  target=target.removeprefix('./')
+                  assert Path(target).exists(), f'{name}: missing {link}'
+                  if u.fragment and target in pages:
+                      assert u.fragment in pages[target].ids, f'{name}: missing anchor {link}'
+          print('Local links and anchors validated')
+          PY
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp index.html research.html notes.html robots.txt sitemap.xml .nojekyll _site/
+          cp index.html research.html notes.html cv.html robots.txt sitemap.xml .nojekyll _site/
           cp -r assets _site/
       - uses: actions/upload-pages-artifact@v3
         with:
