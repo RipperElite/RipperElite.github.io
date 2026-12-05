@@ -50,6 +50,22 @@ jobs:
                       assert u.fragment in pages[target].ids, f'{name}: missing anchor {link}'
           print('Local links and anchors validated')
           PY
+      - name: Browser smoke test (when Chrome is available)
+        run: |
+          set -eu
+          CHROME=$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)
+          if [ -z "$CHROME" ]; then echo "Chrome unavailable; browser smoke test skipped"; exit 0; fi
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/portfolio-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" || true' EXIT
+          sleep 1
+          for page in lab research; do
+            timeout 35 "$CHROME" --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --virtual-time-budget=1800 --dump-dom "http://127.0.0.1:8765/$page.html" > "/tmp/portfolio-$page.html"
+          done
+          grep -q 'Row sum: 1.00' /tmp/portfolio-lab.html
+          grep -q 'Accuracy: 98 / 100' /tmp/portfolio-lab.html
+          grep -q 'Accuracy (%): Original 82.5' /tmp/portfolio-research.html
+          echo "Browser smoke checks passed: lab and research charts"
       - name: Prepare static site
         run: |
           mkdir -p _site
