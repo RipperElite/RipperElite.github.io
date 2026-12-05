@@ -1,13 +1,21 @@
-# Research portfolio
+# Personal research portfolio
 
-Personal academic and research website of Sidharth Sreekumaran Nair. Static HTML, CSS and SVG; no build step required.
+Academic portfolio of Sidharth Sreekumaran Nair. Lightweight static HTML, CSS, SVG and JavaScript. No build dependencies.
 
-## Local preview
+## Preview
 
-Run `python -m http.server 8000` from the repository root and open `http://localhost:8000`.
+Run `python -m http.server 8000` from the repository root and visit http://localhost:8000.
 
 ## Deployment
 
-In Settings → Pages, select **Deploy from a branch**, `main`, `/ (root)`. The site is designed for GitHub Pages. Alternatively, use the included Pages workflow if available.
+GitHub Pages uses the included GitHub Actions workflow. Under Settings → Pages choose GitHub Actions. The workflow validates JavaScript syntax and local HTML links before uploading the static site.
 
-Public research claims should be checked against their source repositories before edits. Do not commit private research data or personal information not intended for publication.
+## Content
+
+- index.html: compact personal profile, selected research, projects and contact.
+- research.html: methods, results and limitations.
+- notes.html: introductory draft research notes.
+- cv.html: public, print-friendly CV without private contact details.
+- assets/network.js: conceptual signal animation with pause, replay and reduced-motion support.
+
+No unpublished research data should be committed.
