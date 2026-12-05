@@ -8,9 +8,9 @@ Run `python scripts/social.py` to generate the social image, then `python -m htt
 
 ## Pages
 
-- index.html — profile, research, projects, recent updates and lab links
+- index.html — profile, unified Projects section and recent updates
 - research.html — methodology, interactive reported metrics and limitations
-- lab.html — four synthetic educational demos
+- lab.html / assets/lab.js — four synthetic educational demos, retained in source but temporarily excluded from the deployed site.
 - reading.html — curated references and future reading notes (not claimed as completed reading)
 - cv.html / assets/cv.pdf — public CV with no private phone number
 - notes.html — introductory research notes
