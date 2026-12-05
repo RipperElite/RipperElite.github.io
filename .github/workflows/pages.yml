@@ -37,6 +37,7 @@ jobs:
                       if key in d: self.links.append(d[key])
           pages={}
           for f in Path('.').glob('*.html'):
+              if f.name == 'lab.html': continue
               p=Page(); p.feed(f.read_text()); pages[f.name]=p
           for name,p in pages.items():
               for link in p.links:
@@ -45,7 +46,7 @@ jobs:
                   target=u.path or name
                   if target in ('.','./','/'): target='index.html'
                   target=target.removeprefix('./')
-                  assert Path(target).exists(), f'{name}: missing {link}'
+                  assert Path(target).exists() and target not in ('lab.html', 'assets/lab.js'), f'{name}: missing or benched {link}'
                   if u.fragment and target in pages:
                       assert u.fragment in pages[target].ids, f'{name}: missing anchor {link}'
           print('Local links and anchors validated')
@@ -59,18 +60,20 @@ jobs:
           SERVER=$!
           trap 'kill "$SERVER" || true' EXIT
           sleep 1
-          for page in lab research; do
+          for page in index research; do
             timeout 35 "$CHROME" --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --virtual-time-budget=1800 --dump-dom "http://127.0.0.1:8765/$page.html" > "/tmp/portfolio-$page.html"
           done
-          grep -q 'Row sum: 1.00' /tmp/portfolio-lab.html
-          grep -q 'Accuracy: 98 / 100' /tmp/portfolio-lab.html
+          grep -q '<h2>Projects</h2>' /tmp/portfolio-index.html
+          if grep -q 'href="lab.html' /tmp/portfolio-index.html; then echo 'Lab link found'; exit 1; fi
           grep -q 'Accuracy (%): Original 82.5' /tmp/portfolio-research.html
-          echo "Browser smoke checks passed: lab and research charts"
+          echo "Browser smoke checks passed: projects and research charts"
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp *.html robots.txt sitemap.xml .nojekyll _site/
+          cp index.html research.html notes.html cv.html reading.html terminal.html robots.txt sitemap.xml .nojekyll _site/
           cp -r assets _site/
+          rm -f _site/assets/lab.js
+          test ! -e _site/lab.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
