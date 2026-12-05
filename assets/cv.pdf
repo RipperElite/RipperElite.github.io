@@ -1,0 +1,77 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 4258 >>
+stream
+0.15 0.14 0.12 rg BT /F2 24 Tf 1 0 0 1 42 795 Tm (Sidharth Sreekumaran Nair) Tj ET
+0.15 0.14 0.12 rg BT /F1 12 Tf 1 0 0 1 42 772 Tm (M.Sc. Artificial Intelligence & Machine Learning) Tj ET
+0.15 0.14 0.12 rg BT /F1 9 Tf 1 0 0 1 42 755 Tm (sidharthsreekumarannair10@gmail.com  |  github.com/RipperElite) Tj ET
+0.15 0.14 0.12 rg BT /F1 9 Tf 1 0 0 1 42 742 Tm (linkedin.com/in/sidharth-sreekumaran-nair-248b1a366/) Tj ET
+0.60 0.18 0.13 rg BT /F2 10 Tf 1 0 0 1 42 721 Tm (PROFILE) Tj ET
+0.75 0.73 0.69 RG 0.5 w 42 715 m 553 715 l S
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 42 701 Tm (Master's student at Mahatma Gandhi University with hands-on experience in Python-based) Tj ET
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 42 688 Tm (machine-learning experiments, multi-source dataset validation, model evaluation and API prototypes.) Tj ET
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 42 675 Tm (Interested in AI safety, security and robust evaluation.) Tj ET
+0.60 0.18 0.13 rg BT /F2 10 Tf 1 0 0 1 42 652 Tm (EDUCATION) Tj ET
+0.75 0.73 0.69 RG 0.5 w 42 646 m 553 646 l S
+0.15 0.14 0.12 rg BT /F2 10 Tf 1 0 0 1 42 632 Tm (Mahatma Gandhi University, Kerala | 2025-present) Tj ET
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 42 617 Tm (M.Sc. in AI & ML, School of Artificial Intelligence and Robotics. Expected graduation: July 2027.) Tj ET
+0.15 0.14 0.12 rg BT /F2 10 Tf 1 0 0 1 42 602 Tm (St. Thomas College, Konni | 2022-2025) Tj ET
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 42 587 Tm (Bachelor of Computer Applications.) Tj ET
+0.60 0.18 0.13 rg BT /F2 10 Tf 1 0 0 1 42 564 Tm (RESEARCH PROJECTS) Tj ET
+0.75 0.73 0.69 RG 0.5 w 42 558 m 553 558 l S
+0.15 0.14 0.12 rg BT /F2 10 Tf 1 0 0 1 42 544 Tm (Detector Stress Test | Independent research) Tj ET
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 48 529 Tm (- Evaluated a paired 480-document RAID subset with five DIPPER lexical-diversity conditions.) Tj ET
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 48 514 Tm (- Measured classification, calibration, semantic similarity and selective prediction. Accuracy) Tj ET
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 48 501 Tm (decreased from 82.50% to 68.54% at diversity 80; ECE increased from 0.1374 to 0.2545.) Tj ET
+0.15 0.14 0.12 rg BT /F2 10 Tf 1 0 0 1 42 486 Tm (Evaluating Rewrite-Based AI-Text Detectors | Ongoing master's research) Tj ET
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 48 471 Tm (- Validated 20,443 records across 21 domains and 105 files; built dataset-validation and alignment) Tj ET
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 48 458 Tm (checks.) Tj ET
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 48 443 Tm (- Developed an initial GCG proof of concept. Planned extensions: adaptive paraphrasing evaluation and) Tj ET
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 48 430 Tm (investigation of backdoor transferability.) Tj ET
+0.60 0.18 0.13 rg BT /F2 10 Tf 1 0 0 1 42 407 Tm (TECHNICAL PROJECTS) Tj ET
+0.75 0.73 0.69 RG 0.5 w 42 401 m 553 401 l S
+0.15 0.14 0.12 rg BT /F2 10 Tf 1 0 0 1 42 387 Tm (Prompt Sanitizer Middleware) Tj ET
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 42 372 Tm (Prompt-injection screening API prototype using TF-IDF, LinearSVC and FastAPI.) Tj ET
+0.15 0.14 0.12 rg BT /F2 10 Tf 1 0 0 1 42 357 Tm (LexVault) Tj ET
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 42 342 Tm (Digital evidence management prototype using SHA-256, Fernet encryption, Error Level Analysis and) Tj ET
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 42 329 Tm (Random Forest image-tampering screening.) Tj ET
+0.60 0.18 0.13 rg BT /F2 10 Tf 1 0 0 1 42 306 Tm (AWARDS & WORKSHOPS) Tj ET
+0.75 0.73 0.69 RG 0.5 w 42 300 m 553 300 l S
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 42 286 Tm (INTERFACE 2K26 Hackathon - first place \(LexVault\).) Tj ET
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 42 271 Tm (Prompt to Agent \(2026\); ROS 2: From Nodes to Network \(2025\).) Tj ET
+0.60 0.18 0.13 rg BT /F2 10 Tf 1 0 0 1 42 248 Tm (TECHNICAL SKILLS) Tj ET
+0.75 0.73 0.69 RG 0.5 w 42 242 m 553 242 l S
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 42 228 Tm (Python, Java, C/C++, R | TensorFlow, PyTorch, Keras, scikit-learn, Matplotlib | Git, GitHub,) Tj ET
+0.15 0.14 0.12 rg BT /F1 9.5 Tf 1 0 0 1 42 215 Tm (JupyterLab, Visual Studio | Linux, Windows.) Tj ET
+0.42 0.40 0.37 rg BT /F1 8 Tf 1 0 0 1 42 26 Tm (Public CV | December 2026) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4705
+%%EOF
