@@ -10,13 +10,15 @@
   const progress = document.getElementById("network-progress");
   const pause = document.getElementById("pause-network");
   const reset = document.getElementById("reset-network");
-  const W = 720, H = 540, TAU = Math.PI * 2, DURATION = 11000;
+  const W = 720, H = 540, TAU = Math.PI * 2, DURATION = 12000, ARRIVAL = 7600, SPREAD = 650;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let time = 0, playing = !reduce.matches, frame = 0, last = null;
   let visible = true, scale = 1, pointer = null, deviation = 1, lastPercent = -1;
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
   const gaussian = (x, center, width) => Math.exp(-(((x-center)/width)**2));
   const rgba = (rgb, a) => "rgba(" + rgb + "," + clamp(a,0,1) + ")";
+  const mixColor = (a,b,t) => a.split(",").map((v,i)=>Math.round(Number(v)+(Number(b.split(",")[i])-Number(v))*t)).join(",");
+  const smooth = x => { const t=clamp(x,0,1); return t*t*(3-2*t); };
   const palette = () => document.documentElement.dataset.theme === "light"
     ? { mesh:"110,91,68", bright:"85,66,43", red:"166,47,35", hot:"192,62,44", light:true }
     : { mesh:"207,193,161", bright:"245,231,196", red:"212,72,47", hot:"255,115,79", light:false };
@@ -68,41 +70,47 @@
       271+along*Math.sin(a)+across*Math.cos(a)];
   }
   function anomaly(u,phase) {
-    const endY=321+deviation*28;
-    return [15+478*u,241+22*Math.sin(u*3.1)+((endY-241)*u*u)+3*Math.sin(phase+u*5)*u];
+    // The beacon physically lands on a longitudinal contour of the mesh.
+    const v=Math.round((-3.65+deviation*.85)*36/TAU)*TAU/36;
+    const [endX,endY]=surface(.87,v,phase);
+    return [15+(endX-15)*u,241+22*Math.sin(Math.PI*u)+(endY-241)*u*u+3*Math.sin(phase+u*5)*Math.sin(Math.PI*u)];
   }
   function dot(x,y,r,fill) {
     ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=fill;ctx.fill();
   }
   function draw(t) {
     const c=colors, p=t/DURATION, phase=p*TAU;
+    const activation=smooth((t-ARRIVAL)/SPREAD);
+    const meshColor=mixColor(c.mesh,c.red,activation);
+    const brightColor=mixColor(c.bright,c.light?c.red:c.hot,activation);
+    const intensity=1+.65*activation;
     ctx.setTransform(scale,0,0,scale,0,0);
     ctx.clearRect(0,0,W,H);ctx.lineCap="round";ctx.lineJoin="round";
     // Subtle tonal gradient, with linework slowly emerging toward the center.
     const mesh=ctx.createLinearGradient(0,0,W,0);
     [[0,.025],[.23,.15],[.52,.29],[.82,.32],[1,.16]].forEach(([at,a]) =>
-      mesh.addColorStop(at,rgba(c.mesh,a*(c.light?1.2:1))));
+      mesh.addColorStop(at,rgba(meshColor,a*(c.light?1.2:1)*intensity)));
     for(let k=0;k<37;k++) {
       const v=k*TAU/36;
       stroke(sample(105,u=>surface(u,v,phase)),mesh,k%9===0?.75:.48);
     }
     for(let k=2;k<72;k++) {
       const u=k/73;
-      stroke(sample(43,v=>surface(u,v*TAU,phase)),rgba(c.mesh,.055+.12*Math.sin(Math.PI*u)),.48);
+      stroke(sample(43,v=>surface(u,v*TAU,phase)),rgba(meshColor,(.055+.12*Math.sin(Math.PI*u))*intensity),.48);
     }
     // Overlapping nested petals form an attractor-like shape at the output.
     for(const [a,len,w] of lobes) {
       for(let k=0;k<14;k++) {
         const q=k/13, length=len*(.40+.60*q), width=w*(.35+.65*q);
         stroke(sample(64,t=>petal(t,a,length,width,phase,(q-.5)*12)),
-          rgba(c.mesh,(.085+.105*q)*(c.light?1.25:1)),k===13?.9:.55);
+          rgba(meshColor,(.085+.105*q)*(c.light?1.25:1)*intensity),k===13?.9:.55);
       }
     }
     // One coherent ivory path against one departing vermilion trajectory.
     const trail=ctx.createLinearGradient(0,0,560,0);
-    trail.addColorStop(0,rgba(c.bright,.025));
-    trail.addColorStop(.32,rgba(c.bright,.62));
-    trail.addColorStop(1,rgba(c.bright,.92));
+    trail.addColorStop(0,rgba(brightColor,.025));
+    trail.addColorStop(.32,rgba(brightColor,.62));
+    trail.addColorStop(1,rgba(brightColor,.92));
     stroke(sample(160,u=>surface(u,1.6-4.8*u,phase)),trail,1.18);
     const end=anomaly(1,phase), [ex,ey]=warp(...end);
     for(const [dx,dy,a,r] of dust) {
@@ -118,22 +126,26 @@
       const a=u*TAU;
       return [end[0]-34+39*Math.cos(a),end[1]+22+19*Math.sin(a)-11*Math.cos(a)];
     }),rgba(c.red,.32),.75);
-    const glow=ctx.createRadialGradient(ex,ey,0,ex,ey,17);
-    glow.addColorStop(0,rgba(c.hot,.73));glow.addColorStop(.34,rgba(c.red,.18));glow.addColorStop(1,rgba(c.red,0));
-    dot(ex,ey,17,glow);dot(ex,ey,2.3,rgba(c.hot,.98));
-    const u=clamp(p*1.26,0,1), [sx,sy]=warp(...anomaly(u,phase));
+    const u=clamp(t/ARRIVAL,0,1), [sx,sy]=warp(...anomaly(u,phase));
+    if(u>=1) {
+      const flash=1-smooth((t-ARRIVAL)/900);
+      const radius=17+flash*16;
+      const glow=ctx.createRadialGradient(ex,ey,0,ex,ey,radius);
+      glow.addColorStop(0,rgba(c.hot,.73));glow.addColorStop(.34,rgba(c.red,.18+flash*.12));glow.addColorStop(1,rgba(c.red,0));
+      dot(ex,ey,radius,glow);dot(ex,ey,2.3,rgba(c.hot,.98));
+    }
     if (u<1 && !reduce.matches) {
       const pulse=ctx.createRadialGradient(sx,sy,0,sx,sy,10);
       pulse.addColorStop(0,rgba(c.hot,.8));pulse.addColorStop(1,rgba(c.red,0));
       dot(sx,sy,10,pulse);dot(sx,sy,1.5,rgba(c.hot,.95));
     }
-    dot(...warp(561,271),1.8,rgba(c.bright,.8));
+    dot(...warp(561,271),1.8,rgba(brightColor,.8));
     const percent=Math.round(u*100);
     if(percent!==lastPercent) {
       count.textContent=String(percent).padStart(2,"0")+"%";
       progress.style.width=percent+"%";lastPercent=percent;
     }
-    state.textContent=playing?(u>=1?"DEVIATED":"ACTIVE"):"PAUSED";
+    state.textContent=playing?(activation>=1?"DEVIATED":u>=1?"PROPAGATING":"ACTIVE"):"PAUSED";
   }
   function resize() {
     const rect=canvas.getBoundingClientRect();
